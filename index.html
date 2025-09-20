@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Link para WhatsApp</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 15px;
+            border-radius: 10px;
+            max-width: 100%;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #075E54;
+            text-align: center;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 15px;
+        }
+
+        select, input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 12px;
+            background-color: #25D366;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #128C7E;
+        }
+
+        #linkGerado {
+            margin-top: 20px;
+            text-align: center;
+            word-wrap: break-word;
+        }
+
+        #linkGerado a {
+            color: #075E54;
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        #linkGerado a:hover {
+            text-decoration: underline;
+        }
+    </style>
+    <script>
+        const ddiPorPais = {
+            "Brasil": "55",
+            "Portugal": "351",
+            "Estados Unidos": "1",
+            "Argentina": "54",
+            "México": "52",
+            "Angola": "244",
+            "Moçambique": "258",
+            "Canadá": "1",
+            "Reino Unido": "44",
+            "Alemanha": "49",
+            "França": "33",
+            "Espanha": "34",
+            "Itália": "39",
+            "Japão": "81",
+            "China": "86",
+            "Índia": "91",
+            "Austrália": "61",
+            "Chile": "56",
+            "Colômbia": "57",
+            "Peru": "51",
+            "Uruguai": "598",
+            "Paraguai": "595",
+            "Cabo Verde": "238"
+        };
+
+        function gerarLink() {
+            const pais = document.getElementById("pais").value;
+            const ddi = ddiPorPais[pais];
+            const numero = document.getElementById("numero").value.replace(/\D/g, "");
+            const mensagem = encodeURIComponent(document.getElementById("mensagem").value);
+            const link = `https://wa.me/${ddi}${numero}?text=${mensagem}`;
+            document.getElementById("linkGerado").innerHTML = `<a href="${link}" target="_blank">${link}</a><br><br><button onclick="salvarLink('${link}')">Salvar Link</button>`;
+        }
+
+        function salvarLink(link) {
+            const blob = new Blob([link], { type: 'text/plain' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'link_whatsapp.txt';
+            a.click();
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h2>Gerador de Link para WhatsApp</h2>
+
+        <label for="pais">Escolha o país:</label>
+        <select id="pais">
+            <option>Brasil</option>
+            <option>Portugal</option>
+            <option>Estados Unidos</option>
+            <option>Argentina</option>
+            <option>México</option>
+            <option>Angola</option>
+            <option>Moçambique</option>
+            <option>Canadá</option>
+            <option>Reino Unido</option>
+            <option>Alemanha</option>
+            <option>França</option>
+            <option>Espanha</option>
+            <option>Itália</option>
+            <option>Japão</option>
+            <option>China</option>
+            <option>Índia</option>
+            <option>Austrália</option>
+            <option>Chile</option>
+            <option>Colômbia</option>
+            <option>Peru</option>
+            <option>Uruguai</option>
+            <option>Paraguai</option>
+            <option>Cabo Verde</option>
+        </select>
+
+        <label for="numero">Número de telefone (sem DDI):</label>
+        <input type="text" id="numero" placeholder="Ex: 11999999999">
+
+        <label for="mensagem">Mensagem opcional:</label>
+        <input type="text" id="mensagem" placeholder="Digite a mensagem">
+
+        <button onclick="gerarLink()">Gerar Link</button>
+
+        <div id="linkGerado"></div>
+    </div>
+</body>
+</html>
